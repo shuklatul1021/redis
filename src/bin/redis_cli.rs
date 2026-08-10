@@ -1,9 +1,8 @@
-use tokio::net::TcpStream;
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use std::io::{self, Write};
+use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
+use tokio::net::TcpStream;
 
-
-fn display_redis_cli_details(){
+fn display_redis_cli_details() {
     println!("Welcome In Redis Client Server");
 }
 
@@ -30,7 +29,9 @@ async fn main() -> io::Result<()> {
             break;
         }
 
-        writer.write_all(format!("{}\n", trimmed).as_bytes()).await?;
+        writer
+            .write_all(format!("{}\n", trimmed).as_bytes())
+            .await?;
 
         let mut response = String::new();
         reader.read_line(&mut response).await?;
@@ -38,4 +39,3 @@ async fn main() -> io::Result<()> {
     }
     Ok(())
 }
-

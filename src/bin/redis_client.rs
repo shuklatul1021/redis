@@ -2,7 +2,7 @@ use tokio::net::TcpListener;
 use std::io;
 use tokio::io::AsyncReadExt;
 
-use Redis::{parser, structure::data::Data};
+use Redis::{parser};
 
 
 
@@ -25,7 +25,7 @@ async fn main() -> io::Result<()>{
 
                     let client_message = String::from_utf8_lossy(&buffer[..n]).into_owned();
                     print!("The Real Message : {}", client_message);
-                    parser::handle_client::handle_client(client_message).await;
+                    parser::handle_client::handle_client(client_message, &mut socket).await;
                 },
                 Err(e) => {
                     println!("Error : {}", e)

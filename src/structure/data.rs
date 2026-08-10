@@ -1,10 +1,6 @@
+use std::collections::HashMap;
 
 
-pub struct Data {
-    pub key: String,
-    pub value: String,
-}
-
-pub struct ReditStructure {
-    pub data : Vec<Data>
+pub struct Redis {
+    pub data: HashMap<String, String>,
 }
