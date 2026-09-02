@@ -1,8 +1,8 @@
 use crate::{
     error::insert_error::InsertError,
-    structure::data::{self, Redis},
+    structure::data::Redis,
 };
-use std::{collections::HashMap, print};
+use std::{ collections::HashMap };
 
 impl Redis {
     pub fn new() -> Self {
@@ -17,6 +17,16 @@ impl Redis {
             Some(_) => Err(InsertError::ErrorInsert(String::from("key already exists"))),
 
             None => Ok(String::from("data inserted successfully")),
+        }
+    }
+
+    pub fn get_data(&mut self, key : String) -> Result<String, InsertError>{
+        let data = self.data.get(&key);
+        match data {
+            Some(value) => {
+                Ok(value.to_string())
+            },
+            None => Err(InsertError::GetError(String::from("Key Not Found")))
         }
     }
 

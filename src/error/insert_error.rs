@@ -3,7 +3,8 @@ use std::error::Error;
 
 #[derive(Debug)]
 pub enum InsertError{
-    ErrorInsert(String)
+    ErrorInsert(String),
+    GetError(String)
 }
 
 impl fmt::Display for InsertError {
@@ -12,7 +13,8 @@ impl fmt::Display for InsertError {
         f : &mut fmt::Formatter<'_>
     ) -> fmt::Result {
         match self {
-            InsertError::ErrorInsert(data) => write!(f, "Error While Putting {}", data)
+            InsertError::ErrorInsert(data) => write!(f, "Error While Putting {}", data),
+            InsertError::GetError(key) => write!(f, "Key Does Not Exist {}", key)
         }
     }
 }
